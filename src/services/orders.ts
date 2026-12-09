@@ -45,7 +45,7 @@ export type Order = {
 };
 
 /** GET /api/orders/quote (#145): what checking out the current cart costs, priced by the backend. */
-export type OrderQuote = { subtotalAmount: string; deliveryFee: string; totalAmount: string; currency: 'EGP' };
+export type OrderQuote = { subtotalAmount: string; deliveryFee: string; totalAmount: string; currency: 'TRY' };
 
 /** GET /api/orders?status= groups (#143): cancelled covers CANCELLED and FAILED. */
 export type OrderFilter = 'active' | 'completed' | 'cancelled';

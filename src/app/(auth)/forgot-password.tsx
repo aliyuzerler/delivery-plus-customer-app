@@ -20,7 +20,7 @@ import {
   newPasswordError,
   resetResendWaitSeconds,
 } from '@/utils/password';
-import { EGYPTIAN_MOBILE_MESSAGE, PHONE_HINT, formatPhone, normalizeEgyptianMobile } from '@/utils/phone';
+import { TURKISH_MOBILE_MESSAGE, PHONE_HINT, formatPhone, normalizeTurkishMobile } from '@/utils/phone';
 import { t } from '@/i18n';
 
 /**
@@ -88,9 +88,9 @@ export default function ForgotPasswordScreen() {
     });
 
   const sendFirst = () => {
-    const target = normalizeEgyptianMobile(phoneInput);
+    const target = normalizeTurkishMobile(phoneInput);
     if (!target) {
-      setError(t(EGYPTIAN_MOBILE_MESSAGE));
+      setError(t(TURKISH_MOBILE_MESSAGE));
       return;
     }
     void send(target, false);

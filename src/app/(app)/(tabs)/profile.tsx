@@ -21,7 +21,7 @@ import { signOut as endSession } from '@/services/api';
 import { useAuthSession } from '@/services/session';
 import type { UserProfile } from '@/services/users';
 import { saveProfile, useProfile, changeAvatar, removeAvatar } from '@/state/profile';
-import { PHONE_HINT, formatPhone, normalizeEgyptianMobile, phoneError } from '@/utils/phone';
+import { PHONE_HINT, formatPhone, normalizeTurkishMobile, phoneError } from '@/utils/phone';
 import { useConfirm } from '@/hooks/use-confirm';
 import { t } from '@/i18n';
 
@@ -340,7 +340,7 @@ function EditProfileForm({
     setSaving(true);
     try {
       // Blank clears the phone; anything else is sent as E.164 (#152).
-      await saveProfile({ fullName: fullName.trim(), phone: normalizeEgyptianMobile(phone) ?? '', address: address.trim() });
+      await saveProfile({ fullName: fullName.trim(), phone: normalizeTurkishMobile(phone) ?? '', address: address.trim() });
       onSaved();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : t('Could not save your profile.'));

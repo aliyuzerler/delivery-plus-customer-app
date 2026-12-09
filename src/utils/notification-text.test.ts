@@ -22,9 +22,9 @@ describe('notification text (#151)', () => {
     const declined = { ...base, messageKey: 'payment.failed', params: { orderId: 'abcdef12' } };
     expect(notificationTitle(declined)).toBe('Payment declined');
     expect(notificationMessage(declined)).toBe('Your payment for order ABCDEF12 was declined, so the order was not placed.');
-    const refunded = { ...base, messageKey: 'payment.refunded', params: { orderId: 'abcdef12', amount: '225.00', currency: 'EGP' } };
+    const refunded = { ...base, messageKey: 'payment.refunded', params: { orderId: 'abcdef12', amount: '225.00', currency: 'TRY' } };
     expect(notificationTitle(refunded)).toBe('Refund issued');
-    expect(notificationMessage(refunded)).toBe('We refunded EGP\u00a0225.00 for your order ABCDEF12.');
+    expect(notificationMessage(refunded)).toBe('We refunded ₺225.00 for your order ABCDEF12.');
   });
 
   it('tells the customer their account was reactivated (backend #215)', () => {
