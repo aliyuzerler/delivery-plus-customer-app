@@ -46,6 +46,14 @@ type RestaurantCardProps = {
 export const RestaurantCard = memo(function RestaurantCard({ restaurant, onPress }: RestaurantCardProps) {
   const status = restaurantStatusMeta[restaurant.status] ?? restaurantStatusMeta.CLOSED;
   const unavailable = restaurant.status === 'CLOSED' || restaurant.status === 'SUSPENDED';
+  // Faz 5.2: with weekly hours configured, the hours decide the badge (Istanbul time);
+  // an older backend's undefined keeps the status-flag badge untouched.
+  const hoursBadge =
+    restaurant.isOpenNow === undefined
+      ? status
+      : restaurant.isOpenNow
+        ? { get label() { return t('Open'); }, tone: 'success' as BadgeTone }
+        : { get label() { return t('Closed now'); }, tone: 'neutral' as BadgeTone };
 
   return (
     <Pressable
@@ -72,7 +80,7 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant, onPress
           </View>
         )}
         <View style={styles.statusPill}>
-          <Badge label={status.label} tone={status.tone} />
+          <Badge label={hoursBadge.label} tone={hoursBadge.tone} testID={`restaurant-${restaurant.name}-hours-badge`} />
         </View>
       </View>
 

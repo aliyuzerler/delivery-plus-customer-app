@@ -23,6 +23,13 @@ export type Restaurant = {
    * platform fee. Shown so the customer sees the fee before opening the menu.
    */
   deliveryZones?: { id: string; name: string; deliveryFee: string; latitude: number; longitude: number; radiusKm: number }[];
+  /**
+   * Faz 5.2: false when the weekly hours say closed right now (Istanbul time). Absent from
+   * an older backend: the status flag alone decides.
+   */
+  isOpenNow?: boolean;
+  /** Faz 5.2: the weekly hours, Monday first; absent when none are configured. */
+  workingHours?: { day: number; opens: string; closes: string; isOpen: boolean }[];
   cuisineTags?: string[];
   createdAt?: string;
   updatedAt?: string;

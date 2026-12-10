@@ -41,6 +41,7 @@ export const appTurkish: Readonly<Record<string, string>> = {
   Open: 'Açık',
   Busy: 'Yoğun',
   Closed: 'Kapalı',
+  'Closed now': 'Şimdi kapalı',
   Unavailable: 'Kapalı',
 
   // Notifications
