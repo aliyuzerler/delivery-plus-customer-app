@@ -1,146 +1,146 @@
 <p align="center">
-  <img src="./identity/app-icon.png" alt="Delivery Plus app icon" width="72">
+  <img src="./identity/app-icon.png" alt="Delivery Plus uygulama simgesi" width="72">
   &nbsp;&nbsp;
   <img src="./identity/delivery-plus-logo.png" alt="Delivery Plus" width="300">
 </p>
 
-<h1 align="center">Delivery Plus Customer App</h1>
+<h1 align="center">Delivery Plus Müşteri Uygulaması</h1>
 
-<p align="center">Browse restaurants, build a cart, check out and follow every order through delivery.</p>
+<p align="center">Restoranlara göz atın, sepet oluşturun, ödeyin ve her siparişinizi teslimata kadar izleyin.</p>
 
 <p align="center">
   <strong>DELIVERY PLUS</strong>
   &nbsp; × &nbsp;
-  <a href="https://expo.dev"><img src="https://img.shields.io/badge/Expo-57-000020?logo=expo&logoColor=white" alt="Built with Expo 57"></a>
+  <a href="https://expo.dev"><img src="https://img.shields.io/badge/Expo-57-000020?logo=expo&logoColor=white" alt="Expo 57 ile yapıldı"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Delivery-Plus0/delivery-plus-customer-app"><img src="https://img.shields.io/badge/GitHub-Customer%20App-181717?logo=github&logoColor=white" alt="Customer app on GitHub"></a>
+  <a href="https://github.com/Delivery-Plus0/delivery-plus-customer-app"><img src="https://img.shields.io/badge/GitHub-Customer%20App-181717?logo=github&logoColor=white" alt="GitHub'da müşteri uygulaması"></a>
   <img src="https://img.shields.io/badge/React%20Native-0.86-20232A?logo=react&logoColor=61DAFB" alt="React Native 0.86">
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web-2E7D32" alt="Platforms: Android, iOS and web">
+  <img src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web-2E7D32" alt="Platformlar: Android, iOS ve web">
 </p>
 
-Built with **Expo 57 / React Native 0.86 / Expo Router / TypeScript**, and runs on Android, iOS and the web. The app talks only to the Delivery Plus API gateway. The backend (12 NestJS services, PostgreSQL, Redis, Kafka) lives in [Delivery-Plus0/delivery-plus](https://github.com/Delivery-Plus0/delivery-plus).
+**Expo 57 / React Native 0.86 / Expo Router / TypeScript** ile yapıldı; Android, iOS ve web'de çalışır. Uygulama yalnızca Delivery Plus API gateway'ine konuşur. Backend (12 NestJS servisi, PostgreSQL, Redis, Kafka) [Delivery-Plus0/delivery-plus](https://github.com/Delivery-Plus0/delivery-plus) deposundadır.
 
-## Screens
+## Ekranlar
 
-<!-- Generated from the app's web build (screens in docs/screens); regenerate rather than edit by hand. -->
+<!-- Uygulamanın web derlemesinden üretilmiştir (ekranlar docs/screens içinde); elle düzenlemek yerine yeniden üretin. -->
 <table>
 <tr>
 <td align="center"><b>English</b></td>
 <td align="center"><b>العربية</b></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screens/tour-en.webp" width="260" alt="Every screen of the app in turn, in English"></td>
+<td align="center"><img src="docs/screens/tour-en.webp" width="260" alt="Uygulamanın tüm ekranları sırayla, İngilizce"></td>
 <td align="center"><img src="docs/screens/tour-ar.webp" width="260" alt="كل شاشات التطبيق بالترتيب، بالعربية"></td>
 </tr>
 <tr>
-<td align="center"><a href="docs/screens/en/01-welcome.md">▶ Walk through, screen by screen</a></td>
+<td align="center"><a href="docs/screens/en/01-welcome.md">▶ Ekran ekran gezin</a></td>
 <td align="center"><a href="docs/screens/ar/01-welcome.md">▶ جولة شاشة بشاشة</a></td>
 </tr>
 </table>
 
-13 screens in a phone frame, in English and Arabic (right to left), from the web build with sample data. Each one has its own page with **Previous / Next**; all of them are in the [gallery](docs/screens/README.md). Photos: [Unsplash](https://unsplash.com/license).
+Örnek veriyle web derlemesinden, telefon çerçevesinde 13 ekran — İngilizce ve Arapça (sağdan sola). Her birinin **Önceki / Sonraki** düğmeleri olan kendi sayfası vardır; hepsi [galeride](docs/screens/README.md). Fotoğraflar: [Unsplash](https://unsplash.com/license).
 
-## Features
+## Özellikler
 
-| Area | What works |
+| Alan | Ne çalışıyor |
 | --- | --- |
-| Account | Sign up, sign in (one request per submit, actionable errors), profile with avatar and delivery address |
-| Browse | Restaurant list and search, restaurant page with menu |
-| Cart and checkout | One-restaurant cart, quantity changes, checkout with order + payment (idempotency keys, so retries never double-charge) |
-| Orders | Order history, and a **live order screen** led by the current phase: placed → preparing → **finding a driver** (with how long it has been searching) → driver assigned (driver card: first name, photo, vehicle, plate) → picked up → on the way → delivered. Cancel while allowed, with the rule shown |
-| Driver on the map | While a delivery is in progress the order screen shows a street map with the driver's pin, labelled **Live** or **Last known location**, updated in real time with polling as fallback (see below) |
-| Notifications | In-app notifications with an unread badge, one per order stage |
+| Hesap | Kayıt olma, oturum açma (her gönderimde tek istek, eyleme dönük hatalar), avatar ve teslimat adresli profil |
+| Gezinme | Restoran listesi ve arama, menülü restoran sayfası |
+| Sepet ve ödeme | Tek restoranlı sepet, adet değiştirme, sipariş + ödeme ile ödeme adımı (eşgüçlü anahtarlar; yeniden denemeler asla iki kez ödeme almaz) |
+| Siparişler | Sipariş geçmişi ve mevcut aşamanın öncülük ettiği **canlı sipariş ekranı**: verildi → hazırlanıyor → **sürücü aranıyor** (ne zamandır arandığıyla) → sürücü atandı (sürücü kartı: ad, fotoğraf, araç, plaka) → teslim alındı → yolda → teslim edildi. İzin verildiği sürece iptal; kural ekranda gösterilir |
+| Haritada sürücü | Bir teslimat sürerken sipariş ekranı, sürücünün işaretçisiyle bir sokak haritası gösterir; **Canlı** ya da **Bilinen son konum** etiketlidir ve yedek olarak yoklamayla gerçek zamanlı güncellenir (aşağıya bakın) |
+| Bildirimler | Okunmamış sayacı olan uygulama içi bildirimler; her sipariş aşaması için biri |
 
-The drop-off address comes from the customer's profile at checkout (the backend copies it onto the order). Dispatch is automatic on the backend, so the delivery card goes from "Finding a driver" to "Driver assigned" by itself.
+Teslimat adresi ödeme adımında müşterinin profilinden gelir (backend onu siparişin üzerine kopyalar). Görevlendirme backend'de otomatiktir; teslimat kartı kendiliğinden "Sürücü aranıyor"dan "Sürücü atandı"ya geçer.
 
-### Driver tracking on the order screen
+### Sipariş ekranında sürücü takibi
 
-The "Driver location" card follows the backend's tracking state (`GET /api/tracking/delivery/:id`, see the backend's `docs/services/tracking-service.md`). The state is the only input; the app never guesses it from a missing location:
+"Sürücü konumu" kartı backend'in takip durumunu izler (`GET /api/tracking/delivery/:id`; bkz. backend `docs/services/tracking-service.md`). Durum tek girdidir; uygulama eksik bir konumdan asla tahmin yürümez:
 
-| Backend `tracking` | The card shows |
+| Backend `tracking` | Kartın gösterdiği |
 | --- | --- |
-| `NO_DRIVER` | "Finding a driver", no map |
-| `AWAITING_LOCATION` | "Driver assigned · Waiting for location…", no map |
-| `LIVE` | "Live · Updated 8 s ago", map with a red **Driver** pin at the reported position |
-| `STALE` (no report for over 60 s) | "Last known location · Updated 4 min ago", dimmed map with a grey pin |
-| `ENDED` (delivered or cancelled) | nothing: the card and the driver's position are gone |
+| `NO_DRIVER` | "Sürücü aranıyor", harita yok |
+| `AWAITING_LOCATION` | "Sürücü atandı · Konum bekleniyor…", harita yok |
+| `LIVE` | "Canlı · 8 sn önce güncellendi", bildirilen konumda kırmızı **Sürücü** işaretçili harita |
+| `STALE` (60 sn'den uzun rapor yok) | "Bilinen son konum · 4 dk önce güncellendi", soluk harita ve gri işaretçi |
+| `ENDED` (teslim edildi veya iptal) | hiçbir şey: kart ve sürücünün konumu kaybolur |
 
-- **Bad data:** invalid or missing coordinates show "location unavailable" and no pin.
-- **Disconnected:** the last position stays on screen as **Last known location · reconnecting…**, never as "Live". This covers a failed refresh (offline, timeout, server error) and a dropped realtime stream with no successful refresh since.
-- **The map:** OpenStreetMap raster tiles drawn with `expo-image`, centred on the driver, so there is no native map SDK, no API key and the same behaviour on every platform.
-  - If tiles fail to load, the pin and the status still show.
-  - Set `EXPO_PUBLIC_MAP_TILE_URL` to a proper tile provider in production.
-  - There is no route, ETA or animated movement: the pin is exactly where the driver last reported.
-- **Realtime, with polling as fallback (Phase 7 Step 3, #136):**
-  - **The stream:** while the order screen is focused, `useDeliveryTracking` subscribes to `GET /api/tracking/delivery/:id/stream` (Server-Sent Events, read with `expo/fetch` streaming on native and web, authenticated with the session token). Each pushed snapshot is merged into the same cache entry the card reads, so the map moves as soon as the driver reports.
-  - **Captions:** under the status:
-    - **Live updates**: the stream is open.
-    - **Reconnecting…**: it dropped and nothing fresh has arrived since.
-    - **Updating every 10 s**: fallback polling is keeping the data fresh.
-  - **Fallback:** the existing 10 s polling runs **only while the stream isn't open**, and stops again as soon as it reconnects.
-  - **Reconnect:** a network error, a server close, an `error` event or 40 s without any byte (the server pings every 15 s) means the stream is gone. Retries wait 1, 2, 5, 10, 20, then 30 s (capped), one connection at a time, until the screen is left.
-  - **When it stops:** on `ENDED`, on 401/403/404 (polling continues), on blur or unmount.
-  - **Ordering:** pushed and polled snapshots both go through `mergeTracking`. For the same driver, an older position never replaces a newer one, and `ENDED` is final. The "Updated … ago" age keeps counting locally between pushes.
-  - **Layers:** `services/tracking-stream.ts` (transport) → `state/tracking-realtime.ts` (connection state machine) → `state/tracking.ts` (data source) → `utils/tracking.ts` (`describeTracking`, the single state → UI mapping) → `components/driver-location-card.tsx` / `tracking-map.tsx`.
-  - **Scope:** only this tracking card is realtime; the rest of the app still polls.
+- **Bozuk veri:** geçersiz veya eksik koordinatlar "konum kullanılamıyor" gösterir, işaretçi olmaz.
+- **Bağlantı koptu:** son konum ekranda **Bilinen son konum · yeniden bağlanıyor…** olarak kalır, asla "Canlı" olarak değil. Bu, başarısız bir yenilemeyi (çevrimdışı, zaman aşımı, sunucu hatası) ve başarılı bir yenileme olmadan düşen gerçek zamanlı akışı kapsar.
+- **Harita:** `expo-image` ile çizilen OpenStreetMap karo görselleri, sürücüye ortalanır; böylece yerli harita SDK'sı, API anahtarı gerekmez ve her platformda aynı davranış olur.
+  - Karolar yüklenemezse işaretçi ve durum yine de görünür.
+  - Üretimde `EXPO_PUBLIC_MAP_TILE_URL` ile düzgün bir karo sağlayıcısı ayarlayın.
+  - Rota, tahmini varım veya animasyonlu hareket yoktur: işaretçi tam olarak sürücünün en son bildirdiği yerdedir.
+- **Gerçek zamanlı, yedek olarak yoklama (Faz 7 Adım 3, #136):**
+  - **Akış:** sipariş ekranı odaktayken `useDeliveryTracking`, `GET /api/tracking/delivery/:id/stream`'e abone olur (Server-Sent Events; yerli ve web'de `expo/fetch` akışıyla okunur, oturum belirteciyle yetkilendirilir). İtilen her anlık görüntü, kartın okuduğu aynı önbellek girdisine birleşir; böylece harita sürücü bildirir bildirmez hareket eder.
+  - **Başlıklar:** durumun altında:
+    - **Canlı güncellemeler**: akış açık.
+    - **Yeniden bağlanıyor…**: akış düştü ve o zamandan beri taze veri gelmedi.
+    - **Her 10 sn'de güncelleniyor**: yedek yoklama veriyi taze tutuyor.
+  - **Yedek:** mevcut 10 saniyelik yoklama **yalnızca akış açık değilken** çalışır ve akış yeniden bağlanır bağlanmaz durur.
+  - **Yeniden bağlanma:** bir ağ hatası, sunucunun kapatması, bir `error` olayı ya da 10 sn'ye varan 40 sn boyunca tek bayt gelmemesi (sunucu her 15 sn'de bir ping atar) akışın düştüğü anlamına gelir. Yeniden denemeler 1, 2, 5, 10, 20, sonra 30 sn bekler (tavan), aynı anda tek bağlantıyla, ekrandan ayrılana kadar.
+  - **Ne zaman durur:** `ENDED`'de, 401/403/404'te (yoklama sürer), odak kaybında veya sökülmede.
+  - **Sıralama:** itilen ve yoklanan anlık görüntülerin ikisi de `mergeTracking`'den geçer. Aynı sürücü için eski bir konum asla yenisiyle değiştirilmez ve `ENDED` nihaidir. "… önce güncellendi" yaşı iter arasında yerel olarak sayılır.
+  - **Katmanlar:** `services/tracking-stream.ts` (taşıma) → `state/tracking-realtime.ts` (bağlantı durum makinesi) → `state/tracking.ts` (veri kaynağı) → `utils/tracking.ts` (`describeTracking`, tek durum → UI eşlemesi) → `components/driver-location-card.tsx` / `tracking-map.tsx`.
+  - **Kapsam:** yalnızca bu takip kartı gerçek zamanlıdır; uygulamanın geri kalanı yoklamayla çalışmaya devam eder.
 
-## Getting started
+## Başlarken
 
-Requirements: Node.js 22, and the backend dev stack running locally (see the backend README; the gateway listens on `http://localhost:3000`).
+Gereksinimler: Node.js 22 ve yerelde çalışan backend geliştirme yığını (backend README'sine bakın; gateway `http://localhost:3000` dinler).
 
 ```bash
 cp .env.example .env.local     # EXPO_PUBLIC_API_BASE_URL=http://localhost:3000
 npm ci
-npm run web                    # or: npm start  (Expo Go / emulator)
+npm run web                    # veya: npm start  (Expo Go / emülatör)
 ```
 
-On an Android emulator use `http://10.0.2.2:3000`; on a physical device use your machine's LAN IP. Development builds show the API URL on the sign-in screen.
+Android emülatöründe `http://10.0.2.2:3000` kullanın; fiziksel aygıtta makinenizin yerel ağ IP'sini. Geliştirme derlemeleri oturum açma ekranında API adresini gösterir.
 
-Demo account (after `npm run seed:demo` in the backend): `demo.customer@example.com` / `password123`.
+Demo hesap (backend'de `npm run seed:demo` çalıştırdıktan sonra): `demo.customer@example.com` / `password123`.
 
-## Project structure
+## Proje yapısı
 
 ```text
 src/
-├── app/            Expo Router screens: (auth) welcome·sign-in·sign-up, (app)/(tabs) home·orders·notifications·profile, checkout, order/[id], restaurant/[id]
-├── components/     UI building blocks (cards, delivery card, form inputs, alerts)
-├── services/       API client (api.ts: timeouts, auth header, error mapping) and one module per backend resource
-├── state/          Data hooks on top of useResource (cart, orders, deliveries, notifications, catalog, profile)
-├── hooks/          useResource (cache, polling, in-flight dedupe), theme and debounce hooks
-├── config/         API base URL
-├── utils/          Formatting and small pure helpers (unit-tested)
-└── test/           Test setup
-e2e/                Maestro flows (smoke, regression, business) and the runner
-.project-context/   Architecture and contract notes for contributors and AI agents
-planning.md         Status, current sprint and roadmap for the app and the backend it depends on
+├── app/            Expo Router ekranları: (auth) welcome·sign-in·sign-up, (app)/(tabs) home·orders·notifications·profile, checkout, order/[id], restaurant/[id]
+├── components/     UI yapı taşları (kartlar, teslimat kartı, form girdileri, uyarılar)
+├── services/       API istemcisi (api.ts: zaman aşımları, kimlik başlığı, hata eşlemesi) ve backend kaynağı başına bir modül
+├── state/          useResource üzerinde veri kancaları (cart, orders, deliveries, notifications, catalog, profile)
+├── hooks/          useResource (önbellek, yoklama, uçuş içi yinelenme engelleme), tema ve debounce kancaları
+├── config/         API temel adresi
+├── utils/          Biçimlendirme ve küçük saf yardımcılar (birim testli)
+└── test/           Test kurulumu
+e2e/                Maestro akışları (smoke, regression, business) ve çalıştırıcı
+.project-context/   Katkıcılar ve yapay zekâ ajanları için mimari ve sözleşme notları
+planning.md         Uygulamanın ve bağımlı olduğu backend'in durumu, güncel sprint ve yol haritası
 ```
 
-## Testing
+## Test
 
-| Level | Command |
+| Düzey | Komut |
 | --- | --- |
-| Typecheck | `npm run typecheck` |
-| Lint (zero warnings) | `npm run lint` |
-| Unit tests (vitest) | `npm test` |
-| UI / E2E (Maestro, web) | `node e2e/scripts/run.mjs --suite smoke --build --headless` against the backend's isolated E2E stack (`npm run e2e:env:reset` in the backend repo) |
+| Tip kontrolü | `npm run typecheck` |
+| Lint (sıfır uyarı) | `npm run lint` |
+| Birim testleri (vitest) | `npm test` |
+| UI / E2E (Maestro, web) | `node e2e/scripts/run.mjs --suite smoke --build --headless` — backend'in izole E2E yığınına karşı (backend deposunda `npm run e2e:env:reset`) |
 
-The E2E suites cover the customer journey (smoke), failure paths, authorization and offline recovery (regression), and the full order → delivery cycle (business). See [e2e/README.md](e2e/README.md).
+E2E setleri müşteri yolculuğunu (smoke), hata yollarını, yetkilendirme ve çevrimdışı kurtarmayı (regression) ve tam sipariş → teslimat döngüsünü (business) kapsar. Bkz. [e2e/README.md](e2e/README.md).
 
 ## CI
 
-| Workflow | What it proves |
+| İş akışı | Ne kanıtlar |
 | --- | --- |
-| CI | `npm ci`, typecheck, lint, unit tests, web export (catches broken imports and render-time errors) |
-| E2E (Maestro) | Pull requests: smoke suite against the backend E2E stack. Nightly and manual: every suite |
-| Security | CodeQL, `npm audit` (blocks on critical) and a Trivy filesystem/secret scan |
+| CI | `npm ci`, tip kontrolü, lint, birim testleri, web dışa aktarma (bozuk içe aktarmaları ve render anı hatalarını yakalar) |
+| E2E (Maestro) | Pull request'ler: backend E2E yığınına karşı smoke seti. Gecelik ve elle: her set |
+| Güvenlik | CodeQL, `npm audit` (kritikte engeller) ve Trivy dosya sistemi/sır taraması |
 
-## Branches and contributing
+## Dallar ve katkı
 
-`dev` is the default branch; `testing` is protected; `main` holds releases. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+`dev` varsayılan daldır; `testing` korunur; `main` sürümleri tutar. Bkz. [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) ve [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-## License
+## Lisans
 
-See [LICENSE](LICENSE).
+Bkz. [LICENSE](LICENSE).
