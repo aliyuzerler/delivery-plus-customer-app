@@ -327,6 +327,7 @@ export const appTurkish: Readonly<Record<string, string>> = {
   'Deliver to': 'Teslimat yeri',
   'Change location': 'Yeri değiştir',
   'No restaurants deliver here yet': 'Buraya henüz restoran teslimat yapmıyor',
+  'Delivery from {fee} TRY': '{fee} TRY teslimat ücretiyle',
   'We are adding restaurants area by area. Try a delivery location closer to the city centre, or check back soon.':
     'Restoranları bölge bölge ekliyoruz. Şehir merkezine daha yakın bir teslimat yeri deneyin ya da yakında tekrar bakın.',
   'This restaurant does not deliver to your delivery location. Choose another location, or a restaurant closer to you. Your cart is saved.':

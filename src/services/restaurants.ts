@@ -17,6 +17,12 @@ export type Restaurant = {
   deliveryRadiusKm?: number;
   /** Only on a list filtered by a delivery location: how far the restaurant is from it. */
   distanceKm?: number;
+  /**
+   * Faz 5.1: the active zones this restaurant serves, each with its own TRY delivery fee.
+   * Empty (or absent) = the restaurant is on the plain delivery-radius rule with the
+   * platform fee. Shown so the customer sees the fee before opening the menu.
+   */
+  deliveryZones?: { id: string; name: string; deliveryFee: string; latitude: number; longitude: number; radiusKm: number }[];
   cuisineTags?: string[];
   createdAt?: string;
   updatedAt?: string;

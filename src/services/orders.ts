@@ -117,8 +117,18 @@ export async function fetchOrdersPage(filter: OrderFilter | null, page = 1, limi
   return apiGet<OrderListResponse>(`/api/orders?${query.toString()}`, true);
 }
 
-export async function fetchOrderQuote(): Promise<OrderQuote> {
-  return apiGet<OrderQuote>('/api/orders/quote', true);
+/**
+ * GET /api/orders/quote (#145). Faz 5.1: with the delivery point, the backend prices the zone
+ * fee that covers it; without it the flat platform fee applies — the same rule the order uses.
+ */
+export async function fetchOrderQuote(point?: { lat: number; lng: number } | null): Promise<OrderQuote> {
+  const query = new URLSearchParams();
+  if (point) {
+    query.set('lat', String(point.lat));
+    query.set('lng', String(point.lng));
+  }
+  const suffix = point ? `?${query.toString()}` : '';
+  return apiGet<OrderQuote>(`/api/orders/quote${suffix}`, true);
 }
 
 export async function fetchOrderById(orderId: string): Promise<Order> {

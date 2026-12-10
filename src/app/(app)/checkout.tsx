@@ -40,7 +40,6 @@ export default function CheckoutScreen() {
   const cartSignature = cart.data?.items.length
     ? cart.data.items.map((item) => `${item.menuItemId}x${item.quantity}@${item.price}`).join(',')
     : null;
-  const quote = useOrderQuote(cartSignature);
   const [placingOrder, setPlacingOrder] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [failedOrderId, setFailedOrderId] = useState<string | null>(null);
@@ -52,6 +51,9 @@ export default function CheckoutScreen() {
   const profile = useProfile();
   // #54: the delivery location chosen on Home; sent with the profile address so the backend checks the area.
   const { location } = useDeliveryLocation();
+  // Faz 5.1: quote the fee for the exact drop-off point; the order prices by the same zone rule.
+  const point = location ? { lat: location.latitude, lng: location.longitude } : null;
+  const quote = useOrderQuote(cartSignature, point);
   const [outOfArea, setOutOfArea] = useState(false);
   // Stable for this checkout attempt so a retry can never create a duplicate order or charge.
   const orderIdempotencyKey = useRef(createIdempotencyKey('order'));

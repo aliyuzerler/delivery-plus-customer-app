@@ -101,6 +101,14 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant, onPress
                 {' · '}
               </ThemedText>
             ) : null}
+            {/* Faz 5.1: when the restaurant is on zones, its cheapest zone fee; the exact fee
+                is re-quoted at checkout for the customer's own point. */}
+            {(restaurant.deliveryZones?.length ?? 0) > 0 ? (
+              <ThemedText type="caption" style={styles.distance} testID={`restaurant-${restaurant.name}-fee`}>
+                {t('Delivery from {fee} TRY', { fee: lowestZoneFee(restaurant.deliveryZones!) })}
+                {' · '}
+              </ThemedText>
+            ) : null}
             <ThemedText type="caption" themeColor="textSecondary" numberOfLines={1} style={styles.address}>
               {restaurant.address}
             </ThemedText>
@@ -110,6 +118,12 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant, onPress
     </Pressable>
   );
 });
+
+/** Faz 5.1: the cheapest zone fee, formatted like the money elsewhere ("29.90"). */
+function lowestZoneFee(zones: NonNullable<Restaurant['deliveryZones']>): string {
+  const lowest = Math.min(...zones.map((zone) => Number.parseFloat(zone.deliveryFee)));
+  return Number.isFinite(lowest) ? lowest.toFixed(2) : zones[0].deliveryFee;
+}
 
 const styles = StyleSheet.create({
   distance: {

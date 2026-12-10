@@ -30,8 +30,14 @@ export function useOrdersPage(filter: OrderFilter | null) {
  * The backend's price for checking out the cart (#145). Keyed by the cart's contents so a changed cart
  * is re-quoted; pass null while there is no cart.
  */
-export function useOrderQuote(cartSignature: string | null) {
-  return useResource<OrderQuote>(cartSignature ? `quote:${cartSignature}` : null, fetchOrderQuote, { staleTimeMs: 30_000 });
+export function useOrderQuote(cartSignature: string | null, point?: { lat: number; lng: number } | null) {
+  // Faz 5.1: the point is part of the quote's identity — moving the pin re-prices the fee.
+  const pointKey = point ? `${point.lat.toFixed(4)},${point.lng.toFixed(4)}` : 'anywhere';
+  return useResource<OrderQuote>(
+    cartSignature ? `quote:${pointKey}:${cartSignature}` : null,
+    () => fetchOrderQuote(point),
+    { staleTimeMs: 30_000 },
+  );
 }
 
 export function useOrder(id: string | undefined) {
