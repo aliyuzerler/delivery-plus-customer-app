@@ -15,6 +15,11 @@ import { SessionEndedScreen } from '@/components/session-ended';
 import { BrandColors, FontFamily } from '@/constants/theme';
 import { loadSavedLocale, useLocale } from '@/i18n';
 import { hydrateSession, useAuthSession } from '@/services/session';
+import {
+  currentPushToken,
+  registerForPushNotifications,
+  unregisterForPushNotifications,
+} from '@/services/push';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -61,6 +66,21 @@ export default function RootLayout() {
     // Keep the native splash up until we know which stack to show, so there's no flash of the wrong screen.
     if (session.hydrated && localeReady && fontsReady) SplashScreen.hide();
   }, [session.hydrated, localeReady, fontsReady]);
+
+  // Faz 5.5 (#229): pushes follow the signed-in user. A sign-in registers this install (after
+  // the permission grant); a sign-out unregisters the token so the next user of the device is
+  // not pushed the previous one's order updates. Failures are silent: the in-app list still works.
+  useEffect(() => {
+    if (!session.hydrated) return;
+    if (session.session) {
+      void registerForPushNotifications().catch(() => undefined);
+    } else {
+      void (async () => {
+        const token = await currentPushToken().catch(() => null);
+        if (token) await unregisterForPushNotifications(token).catch(() => undefined);
+      })();
+    }
+  }, [session.hydrated, session.session]);
 
   if (!session.hydrated || !localeReady || !fontsReady) {
     return null;

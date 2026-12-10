@@ -46,7 +46,8 @@
           "photosPermission": "Delivery Plus uses your photos to set your profile picture.",
           "cameraPermission": "Delivery Plus uses your camera to take your profile picture."
         }
-      ]
+      ],
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true,
